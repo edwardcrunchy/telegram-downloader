@@ -1,0 +1,18 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    tty: true
+    stdin_open: true
+    volumes:
+      - .:/app
+    ports:
+      - "3000:3000"
+    environment:
+      TELEGRAM_API_ID: ${TELEGRAM_API_ID:-}
+      TELEGRAM_API_HASH: ${TELEGRAM_API_HASH:-}
+      TELEGRAM_SESSION_PATH: /app/storage/telegram/session
+      TELEGRAM_DOWNLOAD_DIR: /app/storage/downloads
+      PORT: "3000"
+      SECRET_KEY: ${SECRET_KEY:-dev-docker-secret-change-me}

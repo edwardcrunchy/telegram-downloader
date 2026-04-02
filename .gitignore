@@ -1,0 +1,18 @@
+# Local / legacy
+/log/
+/tmp/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+instance/*.db
+instance/*.db-wal
+instance/*.db-shm
+.env
+storage/downloads/*
+!storage/downloads/.gitkeep
+storage/telegram/*
+!storage/telegram/.gitkeep
