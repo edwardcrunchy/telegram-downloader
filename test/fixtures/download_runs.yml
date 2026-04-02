@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  channel: "@fixture_one"
+  status: succeeded
+  log: "Total files downloaded: 0"
+  error_message:
+  started_at: 2026-04-02 10:02:35
+  finished_at: 2026-04-02 10:02:35
+
+two:
+  channel: "@fixture_two"
+  status: pending
+  log:
+  error_message:
+  started_at:
+  finished_at:

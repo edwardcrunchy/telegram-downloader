@@ -1,0 +1,25 @@
+<% content_for :title, "Run ##{@download_run.id}" %>
+
+<div class="w-full max-w-4xl mx-auto space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <%= link_to "← All runs", root_path, class: "text-sm text-indigo-600 hover:text-indigo-500" %>
+      <h1 class="mt-2 text-2xl font-semibold text-slate-900 font-mono"><%= @download_run.channel %></h1>
+      <p class="text-sm text-slate-500 mt-1">Status: <span class="font-medium text-slate-800"><%= @download_run.status %></span></p>
+    </div>
+    <% if @download_run.status == "running" %>
+      <%= link_to "Refresh", download_run_path(@download_run), class: "rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50", data: { turbo: false } %>
+    <% end %>
+  </div>
+
+  <% if @download_run.error_message.present? %>
+    <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
+      <%= @download_run.error_message %>
+    </div>
+  <% end %>
+
+  <div class="rounded-xl border border-slate-200 bg-slate-950 text-slate-100 shadow-inner overflow-hidden">
+    <div class="px-4 py-2 border-b border-slate-800 text-xs text-slate-400 uppercase tracking-wide">Log</div>
+    <pre class="p-4 text-xs font-mono whitespace-pre-wrap break-words max-h-[32rem] overflow-y-auto"><%= @download_run.log.presence || "—" %></pre>
+  </div>
+</div>

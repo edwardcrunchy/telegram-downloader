@@ -1,0 +1,31 @@
+# Development image: Ruby + PostgreSQL client + Python venv (Telethon).
+FROM ruby:3.2.2-bookworm
+
+RUN apt-get update -qq && apt-get install -y --no-install-recommends \
+    build-essential \
+    curl \
+    git \
+    libpq-dev \
+    libyaml-dev \
+    python3 \
+    python3-venv \
+  && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m venv /opt/venv \
+  && /opt/venv/bin/pip install --no-cache-dir telethon
+
+ENV PATH="/opt/venv/bin:${PATH}"
+ENV RAILS_ENV=development
+ENV BUNDLE_PATH=/usr/local/bundle
+
+WORKDIR /app
+
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+COPY . .
+
+RUN chmod +x bin/docker-dev-entrypoint bin/dev
+
+ENTRYPOINT ["bin/docker-dev-entrypoint"]
+CMD ["bin/dev"]

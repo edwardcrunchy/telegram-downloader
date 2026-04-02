@@ -1,0 +1,46 @@
+<% content_for :title, "Telegram downloads" %>
+
+<div class="w-full max-w-3xl mx-auto space-y-10">
+  <div>
+    <h1 class="text-3xl font-semibold text-slate-900 tracking-tight">Telegram downloader</h1>
+    <p class="mt-2 text-slate-600">Queue a channel sync using your Telethon user session. Configure <code class="text-sm bg-slate-100 px-1 rounded">TELEGRAM_API_ID</code> and <code class="text-sm bg-slate-100 px-1 rounded">TELEGRAM_API_HASH</code>, then run <code class="text-sm bg-slate-100 px-1 rounded">python3 scripts/telegram_auth.py</code> once to log in.</p>
+  </div>
+
+  <%= form_with model: @download_run, url: download_runs_path, class: "rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4" do |f| %>
+    <% if @download_run.errors.any? %>
+      <div class="rounded-lg bg-red-50 text-red-800 text-sm px-3 py-2">
+        <%= @download_run.errors.full_messages.to_sentence %>
+      </div>
+    <% end %>
+    <div>
+      <%= f.label :channel, "Channel", class: "block text-sm font-medium text-slate-700" %>
+      <%= f.text_field :channel, placeholder: "@channelname or t.me/…", class: "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" %>
+    </div>
+    <%= f.submit "Start download", class: "inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 cursor-pointer" %>
+  <% end %>
+
+  <div>
+    <h2 class="text-lg font-medium text-slate-900 mb-3">Recent runs</h2>
+    <% if @download_runs.empty? %>
+      <p class="text-slate-500 text-sm">No runs yet.</p>
+    <% else %>
+      <ul class="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <% @download_runs.each do |run| %>
+          <li class="flex items-center justify-between gap-4 px-4 py-3 hover:bg-slate-50">
+            <%= link_to download_run_path(run), class: "flex-1 min-w-0" do %>
+              <span class="font-mono text-sm text-slate-900 truncate block"><%= run.channel %></span>
+              <span class="text-xs text-slate-500"><%= run.created_at.strftime("%Y-%m-%d %H:%M") %></span>
+            <% end %>
+            <span class="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium
+              <%= case run.status
+                  when "succeeded" then "bg-emerald-100 text-emerald-800"
+                  when "failed" then "bg-red-100 text-red-800"
+                  when "running" then "bg-amber-100 text-amber-900"
+                  else "bg-slate-100 text-slate-700"
+                  end %>"><%= run.status %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+</div>
