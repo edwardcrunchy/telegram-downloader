@@ -40,7 +40,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Docker development
 
-Runtime processes (from `Procfile.dev`): **Puma** (`bin/rails server`) and **Tailwind watch** (`bin/rails tailwindcss:watch`). Database: **PostgreSQL 16**.
+Runtime processes (from `Procfile.dev`): **Puma** (`bin/rails server -b 0.0.0.0`) and **Tailwind watch** (`bin/rails tailwindcss:watch`). Database: **PostgreSQL 16**.
 
 ```bash
 docker compose -f docker-compose.dev.yml build
