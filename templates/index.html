@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Telegram downloads{% endblock %}
+{% block content %}
+<div class="w-full max-w-3xl mx-auto space-y-10">
+  <div>
+    <h1 class="text-3xl font-semibold text-slate-900 tracking-tight">Telegram downloader</h1>
+    <p class="mt-2 text-slate-600">Queue a channel sync using your Telethon user session. Configure <code class="text-sm bg-slate-100 px-1 rounded">TELEGRAM_API_ID</code> and <code class="text-sm bg-slate-100 px-1 rounded">TELEGRAM_API_HASH</code>, then run <code class="text-sm bg-slate-100 px-1 rounded">python3 scripts/telegram_auth.py</code> once to log in.</p>
+  </div>
+
+  <form method="post" action="{{ url_for('runs.create_run') }}" class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+    {{ form.hidden_tag() }}
+    {% if form.channel.errors %}
+      <div class="rounded-lg bg-red-50 text-red-800 text-sm px-3 py-2">
+        {{ form.channel.errors | join(", ") }}
+      </div>
+    {% endif %}
+    <div>
+      {{ form.channel.label(class_="block text-sm font-medium text-slate-700") }}
+      {{ form.channel(class_="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500", placeholder="@channelname or t.me/…") }}
+    </div>
+    {{ form.submit(class_="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 cursor-pointer") }}
+  </form>
+
+  <div>
+    <h2 class="text-lg font-medium text-slate-900 mb-3">Recent runs</h2>
+    {% if download_runs|length == 0 %}
+      <p class="text-slate-500 text-sm">No runs yet.</p>
+    {% else %}
+      <ul class="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white shadow-sm">
+        {% for run in download_runs %}
+          <li class="flex items-center justify-between gap-4 px-4 py-3 hover:bg-slate-50">
+            <a href="{{ url_for('runs.show_run', run_id=run.id) }}" class="flex-1 min-w-0">
+              <span class="font-mono text-sm text-slate-900 truncate block">{{ run.channel }}</span>
+              <span class="text-xs text-slate-500">{{ run.created_at.strftime("%Y-%m-%d %H:%M") }}</span>
+            </a>
+            <span class="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium
+              {% if run.status == 'succeeded' %}bg-emerald-100 text-emerald-800
+              {% elif run.status == 'failed' %}bg-red-100 text-red-800
+              {% elif run.status == 'running' %}bg-amber-100 text-amber-900
+              {% else %}bg-slate-100 text-slate-700{% endif %}">{{ run.status }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
